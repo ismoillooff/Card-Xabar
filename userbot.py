@@ -9,7 +9,9 @@ load_dotenv()
 API_ID = int(os.getenv("API_ID"))
 API_HASH = os.getenv("API_HASH")
 
-PHONE_NUMBER = os.getenv("PHONE_NUMBER", "+998994048747")
+PHONE_NUMBER = os.getenv("PHONE_NUMBER")
+if not PHONE_NUMBER:
+    raise SystemExit("PHONE_NUMBER is not set. Add it to your .env file.")
 
 GROUP_ID = int(os.getenv("GROUP_ID"))
 
